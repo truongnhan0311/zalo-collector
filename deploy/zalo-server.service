@@ -1,0 +1,19 @@
+[Unit]
+Description=zalo-collector server (nhận và lưu tin nhắn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Sửa user và đường dẫn cho đúng máy của bạn.
+User=zalo
+WorkingDirectory=/opt/zalo-collector
+ExecStart=/opt/zalo-collector/bin/server -env /opt/zalo-collector/.env
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/zalo-collector/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

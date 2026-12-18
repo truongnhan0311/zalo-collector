@@ -1,0 +1,20 @@
+[Unit]
+Description=zalo-collector (nghe tin nhắn nhóm Zalo và gửi về server)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Sửa user và đường dẫn cho đúng máy của bạn.
+User=zalo
+WorkingDirectory=/opt/zalo-collector
+ExecStart=/opt/zalo-collector/bin/collector -env /opt/zalo-collector/.env
+# Lớp bảo vệ cuối khi thư viện Zalo hỏng ở chỗ không bắt được; tin chờ gửi vẫn ở hàng đợi trên đĩa.
+Restart=always
+RestartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/zalo-collector/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
